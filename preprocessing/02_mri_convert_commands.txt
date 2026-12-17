@@ -1,0 +1,17 @@
+SUBJECT_ID="sub-01"
+
+FS_SUBJECT="/workspace/persistent/derivatives/freesurfer-8.1.0/$SUBJECT_ID"
+OUTPUT_DIR="/workspace/persistent/derivatives/fs_mri_convert/$SUBJECT_ID"
+FS_LICENSE="/workspace/persistent/license.txt"
+
+mkdir -p "$OUTPUT_DIR"
+
+mri_convert \
+    "$FS_SUBJECT/mri/orig.mgz" \
+    "$OUTPUT_DIR/${SUBJECT_ID}_orig_T1w.nii.gz"
+
+mri_convert \
+    "$FS_SUBJECT/mri/T2.prenorm.mgz" \
+    "$OUTPUT_DIR/${SUBJECT_ID}_T2prenorm_T2w.nii.gz"
+
+ls -lh "$OUTPUT_DIR"

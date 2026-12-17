@@ -1,0 +1,56 @@
+# Run following commands from terminal where fs is installed 
+# Run this only if the subject doesn't have an fs folder yet (clean first run), or it will crash
+
+export FREESURFER_HOME=/usr/local/freesurfer/8.1.0
+source "$FREESURFER_HOME/SetUpFreeSurfer.sh"
+export FREESURFER="$FREESURFER_HOME"
+export PERSIST=/workspace/persistent
+export SUBJECTS_DIR="$PERSIST/derivatives/freesurfer-8.1.0"
+export FS_LICENSE="$PERSIST/license.txt"
+export BIDS_ROOT="$PERSIST/bids"
+
+SUBJECT_ID="sub-01"
+T1="$BIDS_ROOT/sub-01/anat/${SUBJECT_ID}_T1w.nii.gz"
+T2="$BIDS_ROOT/sub-01/anat/${SUBJECT_ID}_T2w.nii.gz"
+LOG_DIR="$PERSIST/logs/freesurfer-8.1.0"
+mkdir -p "$LOG_DIR" "$SUBJECTS_DIR"
+
+nohup recon-all \
+  -subject "$SUBJECT_ID" \
+  -i "$T1" \
+  -T2 "$T2" \
+  -T2pial \
+  -all \
+  -nobalabels \
+  -parallel \
+  -openmp 8 \
+  > "$LOG_DIR/${SUBJECT_ID}-console.log" 2>&1 &
+
+tail -F "$LOG_DIR/${SUBJECT_ID}-console.log"
+
+
+# NO T2: 
+
+export FREESURFER_HOME=/usr/local/freesurfer/8.1.0
+source "$FREESURFER_HOME/SetUpFreeSurfer.sh"
+export FREESURFER="$FREESURFER_HOME"
+export PERSIST=/workspace/persistent
+export SUBJECTS_DIR="$PERSIST/derivatives/freesurfer-8.1.0"
+export FS_LICENSE="$PERSIST/license.txt"
+export BIDS_ROOT="$PERSIST/bids"
+
+SUBJECT_ID="sub-01"
+T1="$BIDS_ROOT/sub-01/anat/${SUBJECT_ID}_T1w.nii.gz"
+LOG_DIR="$PERSIST/logs/freesurfer-8.1.0"
+mkdir -p "$LOG_DIR" "$SUBJECTS_DIR"
+
+nohup recon-all \
+  -subject "$SUBJECT_ID" \
+  -i "$T1" \
+  -all \
+  -nobalabels \
+  -parallel \
+  -openmp 8 \
+  > "$LOG_DIR/${SUBJECT_ID}-console.log" 2>&1 &
+
+tail -F "$LOG_DIR/${SUBJECT_ID}-console.log"
